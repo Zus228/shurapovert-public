@@ -1,0 +1,21 @@
+4xNomos2_otf_esrgan image upscaling model
+Copyright Philip Hofmann (Phhofm / Phips)
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Full license text: CC-BY-4.0.txt
+
+Author's model card and source weights:
+https://huggingface.co/Phips/4xNomos2_otf_esrgan/tree/38e10465ba4f7da9be7259e39865ee4f218ec4ed
+
+Shurapovert converted the original safetensors to the NCNN container and
+renamed the files. The original FP16 kernel values were copied unchanged.
+FP16 bias values were represented exactly as float32 for NCNN. No training
+or adjustment of the weights was applied. The NCNN RRDBNet graph comes
+from Real-ESRGAN by Xintao Wang and contributors. See LICENSE-Real-ESRGAN.txt.
+
+SHA-256 of the original source checkpoint:
+12db878907ed3a52ee97de552dfc0ce7ffd38559ca9760a7803cb2d06a737055  4xNomos2_otf_esrgan.safetensors
+
+SHA-256 of Shurapovert NCNN assets:
+04c482c8b0baf87918994972824a14d1a68fbb4ebc834adada7888e1fd1ffeb1  realesrgan-x4plus-photo-restore.bin
+35330ececcea33b6c397a72548e788d5d53becee4734c50b7fada36e89f10a86  realesrgan-x4plus-photo-restore.param
