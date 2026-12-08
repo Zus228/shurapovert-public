@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Шураповерт — апскейл фото</title><link rel="stylesheet" href="style.css"><script src="core.js" defer></script><script src="model-from-checkpoints.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<header class="topbar"><div class="brand"><img src="assets/icon.png" alt="" width="52" height="52"><div><h1>Шураповерт<span>АПСКЕЙЛ ФОТО</span></h1></div></div><div class="private-badge"><i></i>На твоём устройстве</div></header>
+<main>
+<div class="intro"><div><p class="eyebrow">МАЛЕНЬКОЕ ФОТО. БОЛЬШЕ ДЕТАЛЕЙ.</p><h2>Дай картинке <em>новый масштаб.</em></h2></div><p>ИИ увеличивает фото прямо в браузере.<br> Изображения никуда не отправляются.</p></div>
+<div class="workspace">
+<section class="preview panel" aria-label="Предпросмотр">
+<div class="panel-head"><h3>Твоё изображение</h3><button class="text-button" id="demo" type="button">Попробовать пример ↗</button></div>
+<div id="preview-tools" class="preview-tools" hidden><span id="preview-zoom-label">Масштаб просмотра</span><div class="segmented" role="group" aria-label="Масштаб просмотра"><button type="button" data-preview-zoom="fit" aria-pressed="true">Вписать</button><button type="button" data-preview-zoom="100" aria-pressed="false">100%</button><button type="button" data-preview-zoom="200" aria-pressed="false">200%</button></div><p id="preview-hint">Для проверки деталей выбери 100% или 200%. Увеличенное фото можно прокручивать.</p></div>
+<div id="drop-zone" class="drop-zone">
+<div id="empty" class="empty"><div class="empty-icon">↗</div><h3>Добавь фото</h3><p>Перетащи его сюда, выбери файл или вставь фото</p><div class="import-actions"><button type="button" id="open" class="button acid">Выбрать фото <span>＋</span></button><button type="button" id="paste-empty" class="button paste-button">Вставить из буфера</button></div><small>PNG, JPEG, WebP · до 30 МиБ и 4 Мп · Ctrl+V / ⌘V</small></div>
+<div id="preview-wrap" class="preview-wrap" tabindex="0" role="region" aria-label="Изображение; увеличенный просмотр можно прокручивать" hidden><div class="image-stage" id="image-stage"><img id="result-image" alt="Результат увеличения" draggable="false"><img id="original-image" alt="Исходное фото" draggable="false"><span class="tag before">До</span><span class="tag after">После</span><div class="split-line"><button id="compare-handle" type="button" role="slider" aria-label="Разделитель до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"><span aria-hidden="true">‹ ›</span></button></div></div></div>
+<div id="drop-overlay" class="drop-overlay" hidden>Отпусти фото здесь</div>
+</div>
+<div id="paste-panel" class="paste-panel" role="region" aria-label="Вставка фото" hidden><div id="paste-target" class="paste-target" contenteditable="true" role="textbox" tabindex="0" aria-label="Место для вставки фото" aria-describedby="paste-help" spellcheck="false" autocapitalize="off" data-placeholder="Вставь фото сюда"></div><p id="paste-help" role="status"></p><button type="button" id="paste-close" class="text-button">Закрыть</button></div>
+<div class="compare-controls" id="compare-controls" hidden><div class="segmented" role="group" aria-label="Вид изображения"><button type="button" data-view="before" aria-pressed="false">До</button><button type="button" data-view="compare" aria-pressed="true">Сравнение</button><button type="button" data-view="after" aria-pressed="false">После</button></div><label class="split-label">Граница <input id="split" type="range" min="0" max="100" value="50" aria-label="Граница сравнения"></label><p class="comparison-help">Потяни разделитель на фото или ползунок «Граница»: слева исходник, справа результат.</p></div>
+<footer class="preview-footer"><div><strong id="file-name">Пока без фото</strong><span id="dimensions">Результат появится здесь</span></div><div class="replace-actions"><button id="paste-again" class="text-button" type="button" hidden>Вставить фото</button><button id="replace" class="text-button" type="button" hidden>Заменить фото</button></div></footer>
+<input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+</section>
+<aside class="settings panel" aria-label="Настройки обработки">
+<div class="panel-head"><h3>Настрой под себя</h3><span class="step">01 — 03</span></div>
+<section id="model-setup" class="model-setup" aria-labelledby="model-heading">
+<h4 id="model-heading">Подключить Real-ESRGAN</h4>
+<p>Скачай два официальных файла Real-ESRGAN (9,8 МБ) и выбери их здесь. Браузер сверит SHA‑256, подготовит модель и сохранит её на устройстве.</p>
+<div class="checkpoint-links">
+  <a href="https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth" target="_blank" rel="noopener noreferrer">Скачать основные веса ↗</a>
+  <a href="https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-wdn-x4v3.pth" target="_blank" rel="noopener noreferrer">Скачать веса для шумоподавления ↗</a>
+</div>
+<button id="choose-checkpoints" type="button" class="button paste-button" aria-describedby="model-status">Выбрать скачанные файлы</button>
+<input id="checkpoint-input" type="file" accept=".pth" multiple hidden>
+<button id="choose-model" type="button" class="text-button" aria-describedby="model-status">Выбрать готовый ONNX</button>
+<input id="model-input" type="file" accept=".onnx" hidden>
+<p id="model-status" role="status" aria-live="polite"></p>
+</section>
+<fieldset id="controls"><legend class="screen-reader">Параметры увеличения</legend>
+<label class="control-label" for="scale"><span class="number">01</span> Масштаб</label><div class="scale-options" role="group" aria-label="Масштаб увеличения"><button type="button" data-scale="2" aria-pressed="true">2× <small>Меньше размер</small></button><button type="button" data-scale="4" aria-pressed="false">4× <small>Больше деталей</small></button></div><input id="scale" type="hidden" value="2"><p id="target-size" class="hint">Выбери фото для расчёта размера</p>
+<div class="control-label"><span class="number pink">02</span> Финальные штрихи</div>
+<label class="slider-label" for="denoise">Шумоподавление <output id="denoise-value">0</output></label><input id="denoise" class="range purple" type="range" min="0" max="100" value="0">
+<label class="slider-label" for="sharpness">Резкость <output id="sharpness-value">0</output></label><input id="sharpness" class="range" type="range" min="0" max="100" value="0">
+<label class="slider-label" for="saturation">Насыщенность <output id="saturation-value">100%</output></label><input id="saturation" class="range coral" type="range" min="0" max="200" value="100">
+<p class="model-note">Real-ESRGAN · восстановление деталей прямо на твоём устройстве. Крупные фото обрабатываются дольше.</p>
+</fieldset>
+<div class="run-area"><p id="validation" class="validation" hidden></p><button type="button" id="run" class="button acid run-button" disabled>Улучшить фото <span>↗</span></button><button type="button" id="cancel" class="button cancel" hidden>Остановить</button><div id="progress-area" hidden><div class="progress-label"><span id="progress-text">Подготовка…</span><span id="elapsed">0:00</span></div><progress id="progress" max="1" value="0"></progress></div><p id="status" role="status" aria-live="polite">Открой фото, чтобы начать.</p></div>
+<div class="export-area"><div class="control-label"><span class="number purple">03</span> Сохранение</div><label class="screen-reader" for="format">Формат результата</label><select id="format"><option value="png">PNG · без потерь</option><option value="jpeg">JPEG · компактнее</option><option value="webp">WebP · компактнее</option></select><div id="quality-row" hidden><label class="slider-label" for="quality">Качество <output id="quality-value">92%</output></label><input id="quality" type="range" min="50" max="100" value="92"></div><p id="export-note" class="hint">PNG сохраняет прозрачность.</p><a id="download" class="button download-button" aria-disabled="true">Скачать результат <span>↓</span></a><p id="export-size" class="hint">Сначала обработай изображение</p></div>
+</aside>
+</div>
+<footer class="page-footer"><span><i></i> Фото остаётся у тебя</span><p id="limits">До 32 Мп в результате на компьютере и телефоне.</p><a href="README.txt" download>О модели и лицензиях ↗</a></footer>
+</main></body></html>

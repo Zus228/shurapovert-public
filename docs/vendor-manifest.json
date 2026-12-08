@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "dependencies": [
+    {
+      "name": "onnxruntime-web",
+      "version": "1.31.1",
+      "license": "MIT",
+      "source": "https://github.com/microsoft/onnxruntime/tree/v1.31.1",
+      "tarball": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+      "npmIntegrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
+      "npmIntegrityVerified": true,
+      "modified": false,
+      "bundledComponents": [
+        "onnxruntime-common 1.31.1",
+        "WASM SIMD execution provider"
+      ],
+      "licenseFiles": [
+        "licenses/ONNXRuntime-MIT.txt",
+        "licenses/ONNXRuntime-ThirdPartyNotices.txt"
+      ]
+    },
+    {
+      "name": "Real-ESRGAN general-x4v3 DNI 0.5",
+      "version": "v0.2.5.0",
+      "license": "BSD-3-Clause",
+      "parameters": 1213296,
+      "provenance": "model-provenance.json",
+      "licenseFiles": [
+        "licenses/Real-ESRGAN-BSD-3-Clause.txt"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "licenses/BasicSR-Apache-2.0.txt",
+      "size": 11350,
+      "sha256": "5447872f21ddc29dc0dc060d5c885513c01c904e9da9931bba69898a6fb4d415"
+    },
+    {
+      "path": "licenses/ONNXRuntime-MIT.txt",
+      "size": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    {
+      "path": "licenses/ONNXRuntime-ThirdPartyNotices.txt",
+      "size": 338088,
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+    },
+    {
+      "path": "licenses/Real-ESRGAN-BSD-3-Clause.txt",
+      "size": 1519,
+      "sha256": "4a699ec4863d96a91fc265948a0c90033f7e8735d515524dcf3444736406e0c2"
+    },
+    {
+      "path": "licenses/sources.json",
+      "size": 1352,
+      "sha256": "a41b0563b84292c6272967952cfe0441ab85b6301fdacc62759f75a4951ecbf0"
+    },
+    {
+      "path": "model-provenance.json",
+      "size": 4294,
+      "sha256": "728e8e3434b17a6470b01b8f80fd14b3c4109b8c98a9be8a2239daeaf0f9c707"
+    },
+    {
+      "path": "vendor/ort-wasm-simd-threaded.mjs",
+      "size": 24738,
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+    },
+    {
+      "path": "vendor/ort-wasm-simd-threaded.wasm.gz",
+      "size": 3792479,
+      "sha256": "88c54205b36d2539db355fda334085465e837b71b777a2049c7973a69a17be1c",
+      "encoding": "gzip",
+      "uncompressedSize": 14848852,
+      "uncompressedSha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    },
+    {
+      "path": "vendor/ort.wasm.min.js",
+      "size": 53796,
+      "sha256": "b8a78c408c40da65fdc8ba0846f7b2948e92a4c6d6b23cc8e4165e428ad95443"
+    },
+    {
+      "path": "model-setup/graph.onnx.gz",
+      "size": 8234,
+      "sha256": "c4ab4b1dfc3c177102c9bbae61c8b1277928ef12747f3c19d04cba4087662b78"
+    },
+    {
+      "path": "model-setup/graph-map.json",
+      "size": 3250,
+      "sha256": "489cf25f3da5ae934415b18c1f80a42ac07d1f8627551e92da4882853490b996"
+    }
+  ]
+}

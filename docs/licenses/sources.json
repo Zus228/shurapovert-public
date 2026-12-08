@@ -1,0 +1,31 @@
+{
+  "retrieved": "2026-11-17",
+  "files": [
+    {
+      "file": "ONNXRuntime-MIT.txt",
+      "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "size": 1073
+    },
+    {
+      "file": "ONNXRuntime-ThirdPartyNotices.txt",
+      "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/ThirdPartyNotices.txt",
+      "note": "Complete upstream collection, retained unchanged; lists notices for multiple ONNX Runtime build configurations.",
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "size": 338088
+    },
+    {
+      "file": "Real-ESRGAN-BSD-3-Clause.txt",
+      "url": "https://raw.githubusercontent.com/xinntao/Real-ESRGAN/a4abfb2979a7bbff3f69f58f58ae324608821e27/LICENSE",
+      "sha256": "4a699ec4863d96a91fc265948a0c90033f7e8735d515524dcf3444736406e0c2",
+      "size": 1519
+    },
+    {
+      "file": "BasicSR-Apache-2.0.txt",
+      "url": "https://raw.githubusercontent.com/XPixelGroup/BasicSR/v1.4.2/LICENSE.txt",
+      "note": "Attribution for upstream model development/conversion dependencies; BasicSR Python is not shipped as browser runtime.",
+      "sha256": "5447872f21ddc29dc0dc060d5c885513c01c904e9da9931bba69898a6fb4d415",
+      "size": 11350
+    }
+  ]
+}
