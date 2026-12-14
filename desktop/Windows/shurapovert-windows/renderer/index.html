@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Шураповерт</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-icon" src="assets/icon.png" width="47" height="47" alt="">
+      <div class="brand-text">
+        <h1><img class="wordmark" src="assets/wordmark.png" width="1358" height="192" alt="Шураповерт"></h1>
+        <p>Увеличение изображений</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="platform"><span class="icon icon-chip" aria-hidden="true"></span>Обработка на Windows</span>
+      <button class="action-button accent-acid" id="open-button" type="button" title="Открыть фото (Ctrl+O)">
+        <span class="icon icon-folder" aria-hidden="true"></span>
+        <span>Открыть фото</span>
+        <kbd>Ctrl+O</kbd>
+      </button>
+      <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.gif,.bmp" hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel preview" aria-labelledby="preview-title">
+      <header class="panel-header preview-header">
+        <h2 id="preview-title"><span class="icon icon-focus" aria-hidden="true"></span>Предпросмотр</h2>
+        <div class="preview-controls">
+          <div class="mode-control" role="group" aria-label="Режим просмотра">
+            <button type="button" id="mode-compare" aria-pressed="true">Сравнить</button>
+            <button type="button" id="mode-original" aria-pressed="false">Оригинал</button>
+            <button type="button" id="mode-result" aria-pressed="false">Результат</button>
+          </div>
+          <div class="zoom-control" role="group" aria-label="Масштаб предпросмотра">
+            <button id="zoom-out" type="button" title="Отдалить" aria-label="Отдалить" disabled>−</button>
+            <button id="zoom-fit" type="button" title="Вписать (Ctrl+0)">Вписать</button>
+            <button id="zoom-in" type="button" title="Приблизить" aria-label="Приблизить">+</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="drop-zone" id="drop-zone">
+        <div class="canvas" id="canvas">
+          <div class="image-stage" id="image-stage" data-mode="compare">
+            <img class="stage-image" id="image-result" src="assets/demo-result.jpg" alt="Результат обработки" draggable="false">
+            <img class="stage-image" id="image-original" src="assets/demo.jpg" alt="Исходное изображение" draggable="false">
+            <span class="image-tag before-tag">До</span>
+            <span class="image-tag after-tag">После</span>
+            <div class="split-handle" id="split-handle" aria-hidden="true"><span>‹ &nbsp; ›</span></div>
+            <input class="split-range" id="split-range" type="range" min="0" max="100" step="1" value="50" aria-label="Граница сравнения">
+          </div>
+          <div class="empty-state"><span class="icon icon-file" aria-hidden="true"></span>Перетащите фото сюда</div>
+        </div>
+        <div class="drop-overlay" aria-hidden="true"><span class="icon icon-file" aria-hidden="true"></span>Отпустите, чтобы открыть фото</div>
+      </div>
+
+      <footer class="preview-footer">
+        <span class="icon icon-file" aria-hidden="true"></span>
+        <span id="file-name" class="file-name">Пример</span>
+        <span id="source-size" class="source-size"></span>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </footer>
+    </section>
+
+    <aside class="panel inspector" aria-labelledby="inspector-title">
+      <header class="panel-header">
+        <h2 id="inspector-title"><span class="icon icon-tune" aria-hidden="true"></span>Настройки</h2>
+        <button id="reset" class="reset-button" type="button" aria-label="Сбросить параметры" title="Сбросить параметры">↺</button>
+      </header>
+
+      <div class="inspector-body">
+        <section class="control-section" aria-labelledby="upscale-title">
+          <h3 id="upscale-title" class="section-title"><span aria-hidden="true">↗</span> Увеличение</h3>
+          <div class="select-wrap">
+            <span class="icon icon-spark" aria-hidden="true"></span>
+            <select id="model" aria-label="Метод увеличения" aria-describedby="model-help">
+              <option value="photo">ИИ · Фотографии</option>
+              <option value="illustration">ИИ · Иллюстрации</option>
+              <option value="lanczos">Интерполяция</option>
+            </select>
+          </div>
+          <p class="model-help" id="model-help">Для фотографий и естественных текстур.</p>
+          <div class="model-setup" id="model-setup" hidden>
+            <p>При первом увеличении приложение загрузит модели Real-ESRGAN из выпуска автора (45,5 МБ). После проверки они будут доступны офлайн.</p>
+            <button class="model-import accent-cyan" id="model-import" type="button">Выбрать официальный ZIP</button>
+          </div>
+
+          <label class="range-field accent-acid" for="scale">
+            <span class="field-header"><span>Масштаб</span><output id="scale-value" for="scale">2×</output></span>
+            <input id="scale" type="range" min="2" max="4" step="1" value="2">
+          </label>
+          <label class="toggle-field" for="double-pass" title="Добавляет второй проход и удваивает итоговый масштаб">
+            <span>Двойной проход</span>
+            <input id="double-pass" class="switch" type="checkbox" role="switch">
+          </label>
+          <div class="target">
+            <span class="target-caption"><span aria-hidden="true">⟶</span> На выходе</span>
+            <output id="target-size">—</output>
+          </div>
+        </section>
+
+        <section class="control-section" aria-labelledby="detail-title">
+          <h3 id="detail-title" class="section-title"><span aria-hidden="true">◐</span> Детализация</h3>
+          <label class="range-field accent-cyan" for="denoise">
+            <span class="field-header"><span>Шумоподавление</span><output id="denoise-value" for="denoise">0</output></span>
+            <input id="denoise" type="range" min="0" max="100" step="1" value="0">
+          </label>
+          <label class="range-field accent-cyan" for="sharpness">
+            <span class="field-header"><span>Резкость</span><output id="sharpness-value" for="sharpness">0</output></span>
+            <input id="sharpness" type="range" min="0" max="100" step="1" value="0">
+          </label>
+          <label class="range-field accent-magenta" for="saturation">
+            <span class="field-header"><span>Насыщенность</span><output id="saturation-value" for="saturation">0</output></span>
+            <input id="saturation" type="range" min="-100" max="100" step="1" value="0">
+          </label>
+        </section>
+
+        <section class="control-section" aria-labelledby="export-title">
+          <h3 id="export-title" class="section-title"><span aria-hidden="true">⇧</span> Экспорт</h3>
+          <div class="select-wrap format-select">
+            <span class="icon icon-file" aria-hidden="true"></span>
+            <select id="format" aria-label="Формат экспорта">
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+              <option value="tiff">TIFF</option>
+            </select>
+          </div>
+          <label class="range-field accent-cyan" id="quality-row" for="quality" hidden>
+            <span class="field-header"><span>Качество JPEG</span><output id="quality-value" for="quality">92%</output></span>
+            <input id="quality" type="range" min="1" max="100" step="1" value="92">
+          </label>
+        </section>
+      </div>
+
+      <footer class="inspector-actions">
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="progress-row" id="progress-row" hidden>
+          <span id="progress-label" class="progress-label">Обработка…</span>
+          <progress id="progress-bar" value="0" max="100" aria-label="Прогресс обработки"></progress>
+        </div>
+        <button class="action-button accent-magenta" id="cancel" type="button" hidden>
+          <span aria-hidden="true">×</span><span class="button-label">Отменить</span>
+        </button>
+        <button class="action-button primary accent-acid" id="render" type="button" title="Увеличить фото (Ctrl+Enter)">
+          <span class="icon icon-spark" aria-hidden="true"></span><span class="button-label">Увеличить фото</span>
+          <kbd>Ctrl+↵</kbd>
+        </button>
+        <button class="action-button accent-cyan" id="save" type="button" title="Сохранить изображение (Ctrl+S)" disabled>
+          <span class="icon icon-download" aria-hidden="true"></span><span class="button-label">Сохранить PNG</span>
+          <kbd>Ctrl+S</kbd>
+        </button>
+      </footer>
+    </aside>
+  </main>
+</body>
+</html>
