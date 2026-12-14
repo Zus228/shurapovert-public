@@ -1,0 +1,15 @@
+4xNomos8kSC image upscaling model
+Copyright Philip Hofmann
+Licensed under the Creative Commons Attribution 4.0 International license.
+https://creativecommons.org/licenses/by/4.0/
+Full license text: CC-BY-4.0.txt
+
+Original model: https://huggingface.co/Phips/4xNomos8kSC
+NCNN conversion distributed by Upscayl:
+https://github.com/upscayl/custom-models/tree/4b6d2cfa59c7442af115dfc6e50fd8d7d40b96ef/models
+Packaged by Shurapovert as realesrgan-x4plus-photo-detail. Only filenames
+are changed from the Upscayl distribution. The model files are unchanged.
+
+SHA-256 (Upscayl NCNN conversion, original filenames):
+4576ed5c2fc5fa250d3c3d585ef02248f26abdfc1867088078f501fe71e5d61e  4xNomos8kSC.param
+da16e3880d87b177b7c6b659bbd880f8a101b868eb9ebc08d69eaa6d3edc4517  4xNomos8kSC.bin
